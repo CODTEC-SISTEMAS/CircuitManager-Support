@@ -1,0 +1,3 @@
+# Versões fixas: o site sai igual na máquina de quem escreve e no GitHub Actions.
+mkdocs==1.6.1
+mkdocs-material==9.8.3

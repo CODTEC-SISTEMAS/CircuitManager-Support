@@ -1,0 +1,161 @@
+{
+  "modulos": [
+    {
+      "numero": "1",
+      "titulo": "Instalação e Configuração Inicial",
+      "secoes": [
+        {
+          "numero": "1.1",
+          "titulo": "Download e Instalação",
+          "pagina": "guia/1-instalacao/1.1-download-e-instalacao/"
+        },
+        {
+          "numero": "1.2",
+          "titulo": "Visão Geral da Interface",
+          "pagina": "guia/1-instalacao/1.2-visao-geral-da-interface/"
+        }
+      ]
+    },
+    {
+      "numero": "2",
+      "titulo": "Cadastros",
+      "secoes": [
+        {
+          "numero": "2.1",
+          "titulo": "Dados do Circuito",
+          "pagina": "guia/2-cadastros/2.1-dados-do-circuito/"
+        },
+        {
+          "numero": "2.2",
+          "titulo": "Gerenciando Séries",
+          "pagina": "guia/2-cadastros/2.2-gerenciando-series/"
+        }
+      ]
+    },
+    {
+      "numero": "3",
+      "titulo": "Visitas",
+      "secoes": [
+        {
+          "numero": "3.1",
+          "titulo": "Configurando as congregações no itinerário da série",
+          "pagina": "guia/3-visitas/3.1-congregacoes-no-itinerario/"
+        },
+        {
+          "numero": "3.2",
+          "titulo": "Enviando formulários",
+          "pagina": "guia/3-visitas/3.2-enviando-formularios/"
+        },
+        {
+          "numero": "3.3",
+          "titulo": "Realizando visitas – Cartões",
+          "pagina": "guia/3-visitas/3.3-cartoes/"
+        },
+        {
+          "numero": "3.4",
+          "titulo": "Realizando visitas – Lançamentos",
+          "pagina": "guia/3-visitas/3.4-lancamentos/"
+        },
+        {
+          "numero": "3.5",
+          "titulo": "Realizando visitas – Apresentando Despesas",
+          "pagina": "guia/3-visitas/3.5-despesas/"
+        },
+        {
+          "numero": "3.6",
+          "titulo": "Finalizando visitas",
+          "pagina": "guia/3-visitas/3.6-finalizando-visitas/"
+        }
+      ]
+    },
+    {
+      "numero": "4",
+      "titulo": "Material de Apoio",
+      "secoes": [
+        {
+          "numero": "4.1",
+          "titulo": "Cartas",
+          "pagina": "guia/4-material-de-apoio/4.1-cartas/"
+        },
+        {
+          "numero": "4.2",
+          "titulo": "Modelos de Email",
+          "pagina": "guia/4-material-de-apoio/4.2-modelos-de-email/"
+        },
+        {
+          "numero": "4.3",
+          "titulo": "Anexos",
+          "pagina": "guia/4-material-de-apoio/4.3-anexos/"
+        },
+        {
+          "numero": "4.4",
+          "titulo": "Compromissos e Tarefas",
+          "pagina": "guia/4-material-de-apoio/4.4-compromissos-e-tarefas/"
+        },
+        {
+          "numero": "4.5",
+          "titulo": "Veículos",
+          "pagina": "guia/4-material-de-apoio/4.5-veiculos/"
+        }
+      ]
+    },
+    {
+      "numero": "5",
+      "titulo": "Eventos",
+      "secoes": [
+        {
+          "numero": "5.1",
+          "titulo": "Assembleia",
+          "pagina": "guia/5-eventos/5.1-assembleia/"
+        },
+        {
+          "numero": "5.2",
+          "titulo": "Reunião Anual com os Pioneiros",
+          "pagina": "guia/5-eventos/5.2-reuniao-anual-com-os-pioneiros/"
+        },
+        {
+          "numero": "5.3",
+          "titulo": "Escola do Serviço de Pioneiros",
+          "pagina": "guia/5-eventos/5.3-escola-do-servico-de-pioneiros/"
+        }
+      ]
+    },
+    {
+      "numero": "6",
+      "titulo": "Relatórios",
+      "secoes": [
+        {
+          "numero": "6.1",
+          "titulo": "Criação de Relatórios",
+          "pagina": "guia/6-relatorios/6.1-criacao-de-relatorios/"
+        },
+        {
+          "numero": "6.2",
+          "titulo": "Criação de Painéis",
+          "pagina": "guia/6-relatorios/6.2-criacao-de-paineis/"
+        }
+      ]
+    },
+    {
+      "numero": "7",
+      "titulo": "Configurações Adicionais",
+      "secoes": [
+        {
+          "numero": "7.1",
+          "titulo": "Atualizações",
+          "pagina": "guia/7-configuracoes/7.1-atualizacoes/"
+        },
+        {
+          "numero": "7.2",
+          "titulo": "Backup e Restauração",
+          "pagina": "guia/7-configuracoes/7.2-backup-e-restauracao/"
+        },
+        {
+          "numero": "7.3",
+          "titulo": "Edição avançada de relatórios",
+          "pagina": "guia/7-configuracoes/7.3-edicao-avancada-de-relatorios/"
+        }
+      ]
+    }
+  ]
+}
