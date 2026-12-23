@@ -92,6 +92,41 @@ ffmpeg -i 3.3.mp4 -c:v libx264 -preset slow -crf 30 -tune stillimage -c:a aac -b
 O player do site conta a duração e o progresso pelo próprio vídeo; a miniatura `docs/imagens/miniaturas/<seção>.png`
 é a capa.
 
+### Gerar os vídeos a partir do guia
+
+`ferramentas/Gerar-Video.ps1` gera o vídeo de uma seção a partir da página dela: narra o título, o objetivo e cada
+passo numerado com voz sintética, mostra o print do passo durante a fala (com destaque e zoom opcionais) e junta tudo
+com o FFmpeg num MP4 1080p leve, com a legenda `.vtt` ao lado. Trocou um print ou um texto? Rode de novo.
+
+```powershell
+./docs-site/ferramentas/Gerar-Video.ps1 -Pagina docs-site/docs/guia/3-visitas/3.4-lancamentos.md            # voz do Windows
+./docs-site/ferramentas/Gerar-Video.ps1 -Pagina ... -Voz Silencio                                          # prévia sem voz
+./docs-site/ferramentas/Gerar-Video.ps1 -Pagina ... -Voz Piper -Piper C:\piper\piper.exe -ModeloPiper C:\piper\pt_BR-faber-medium.onnx
+./docs-site/ferramentas/Gerar-Video.ps1 -Pagina ... -Voz EdgeTts -VozEdge pt-BR-AntonioNeural
+```
+
+Saída: `docs/videos/<seção>.mp4` e `.vtt` (o número vem de `video:` no cabeçalho). Esses arquivos vão para o
+repositório público do site, não para este. Requer o FFmpeg no PATH (`winget install Gyan.FFmpeg`) e o PowerShell 7.
+
+Vozes, todas sem custo:
+
+| `-Voz` | Como é | Observação |
+|---|---|---|
+| `Windows` (padrão) | Maria ou Daniel, offline | Mais robóticas. Instale a voz em Configurações › Hora e idioma › Fala |
+| `Piper` | Código aberto, offline, qualidade média | Baixe o `piper.exe` e uma voz `pt_BR` (arquivos `.onnx` e `.onnx.json`) do projeto Piper |
+| `EdgeTts` | Vozes neurais Francisca e Antonio, muito boas | `python -m pip install edge-tts`. Uso **não oficial** do serviço da Microsoft: pode parar de funcionar |
+| `Silencio` | Sem voz | Para conferir prints, zoom e legendas com o tempo que a fala levaria |
+
+O Azure Speech (as mesmas vozes neurais, oficial, com cota grátis mensal) exige uma conta com cartão e não foi
+incluído; dá para acrescentar como outra opção de `-Voz` se for a escolhida.
+
+Para destacar e aproximar uma área do print, informe-a no título da imagem, em frações da imagem (x, y, largura,
+altura): `![Botão Salvar](../../imagens/telas/3.4-visita.png "zoom: 0.70, 0.05, 0.25, 0.10")`. A tela aparece
+inteira, a área ganha uma moldura e a imagem se aproxima dela.
+
+Nomes e siglas que a voz lê mal vão em `ferramentas/pronuncia.txt` (`termo=como falar`); a legenda continua com o
+termo escrito.
+
 ### Segurança
 
 O Pages não aceita o `web.config` do site antigo. O HTTPS é obrigatório pelo próprio Pages (Enforce HTTPS) e a

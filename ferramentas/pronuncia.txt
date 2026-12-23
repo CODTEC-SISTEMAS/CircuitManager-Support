@@ -1,0 +1,11 @@
+# Pronúncia na narração dos vídeos: termo=como falar (um por linha). Vale só para a voz; a legenda mostra o termo.
+S-21=S vinte e um
+S-1-T=S um T
+NWS=N W S
+SC=superintendente de circuito
+EMR=Escola do Ministério do Reino
+ESP=Escola do Serviço de Pioneiro
+.exe=ponto exe
+Ctrl=control
+Circuit Manager=SÊRKITMÉNIDJER
+
