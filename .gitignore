@@ -1,5 +1,2 @@
 # Saída do gerar.py
 site/
-# Vídeos ficam só no repositório público do site
-docs/videos/*.mp4
-docs/videos/*.vtt
