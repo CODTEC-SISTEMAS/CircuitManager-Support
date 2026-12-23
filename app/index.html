@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="description" content="Aprenda a usar o Circuit Manager: vídeos e passo a passo de cada tela, no seu ritmo.">
+<title>Circuit Manager · Aprender</title>
+<link rel="icon" href="imagens/favicon.ico">
+<link rel="stylesheet" href="estilo.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <button class="ico-btn" id="menu-btn" type="button" aria-label="Mostrar ou esconder o menu" aria-controls="lateral" aria-expanded="true">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+  </button>
+  <a class="marca" href="#/" aria-label="Circuit Manager, início">
+    <img src="imagens/favicon.ico" alt="" width="28" height="28">
+    <span><b>Circuit Manager</b> <small>Aprender</small></span>
+  </a>
+  <form class="busca" role="search" id="busca-form">
+    <input id="busca" type="search" placeholder="Pesquisar nas aulas" aria-label="Pesquisar nas aulas" autocomplete="off">
+    <button type="submit" aria-label="Pesquisar"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
+  </form>
+  <div class="topo-acoes">
+    <button class="ico-btn" id="tema-btn" type="button" aria-label="Alternar tema claro ou escuro">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+    <a class="btn-baixar" href="#/download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/></svg><span>Baixar</span></a>
+  </div>
+</header>
+<div class="corpo">
+  <nav class="lateral" id="lateral" aria-label="Navegação"></nav>
+  <main id="conteudo" tabindex="-1"><p class="carregando">Carregando…</p></main>
+</div>
+<div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+<noscript><p class="sem-js">Ative o JavaScript para ver as aulas. O instalador está em
+<a href="https://github.com/SandroCODTEC/Circuit-Manager-View/releases/download/0.0.0/Setup.Circuit.Manager.exe">github.com/SandroCODTEC/Circuit-Manager-View</a>.</p></noscript>
+</body>
+</html>

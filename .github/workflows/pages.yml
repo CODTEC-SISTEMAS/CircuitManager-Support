@@ -24,12 +24,10 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-      - name: Instalar o MkDocs
+      - name: Instalar o gerador
         run: pip install -r requirements.txt
       - name: Gerar o site
-        env:
-          NO_MKDOCS_2_WARNING: '1'
-        run: mkdocs build
+        run: python gerar.py
       - name: Conferir os limites do GitHub Pages
         run: |
           grande=$(find site -type f -size +100M)
