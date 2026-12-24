@@ -1,0 +1,49 @@
+{
+  // Telas que o modo de captura (CircuitManager.exe --capturarTelas=pasta) fotografa para a documentação do site.
+  // Ordem: a dos tutoriais (Web/Support/index.json) e, no fim, as telas que ainda não têm vídeo.
+  // tela = Id da View no modelo do XAF; registro = critério do registro (DetailView); ordem = propriedade para
+  // escolher o primeiro ("-Data" = decrescente); aba = texto da aba a mostrar; espera = milissegundos extras.
+  // Com a data de referência fixa, os prints saem iguais em qualquer dia. Detalhes em docs/AMBIENTE.md.
+  "dataReferencia": "2026-11-02",
+  "largura": 1920,
+  "altura": 1080,
+  // Depois da lista, percorre o sistema inteiro na ordem do menu (pasta completo/): cada tela, o primeiro registro,
+  // todas as abas e a janela de cada botão que abre janela. Botões que executam algo direto não são clicados.
+  // A importação do NWS e a Caixa de Entrada nunca são fotografadas (marcas e dados pessoais).
+  "percorrer": true,
+  // Ids de telas, itens do menu ou botões que o percurso não abre.
+  "excluir": [],
+  "telas": [
+    { "secao": "1.2", "arquivo": "1.2-visao-geral.png", "tela": "PainelInicial_DashboardView", "espera": 3000 },
+    { "secao": "2.1", "arquivo": "2.1-dados-do-circuito.png", "tela": "Circuito_DetailView", "registro": "[Ativo] = True" },
+    { "secao": "2.1", "arquivo": "2.1-congregacoes.png", "tela": "Congregacao_ListView" },
+    { "secao": "2.1", "arquivo": "2.1-pessoas.png", "tela": "Irmao_ListView" },
+    { "secao": "2.2", "arquivo": "2.2-series.png", "tela": "Serie_ListView" },
+    { "secao": "2.2", "arquivo": "2.2-serie.png", "tela": "Serie_DetailView", "registro": "[Concluido] = False", "ordem": "Inicio" },
+    { "secao": "3.1", "arquivo": "3.1-itinerario.png", "tela": "Serie_DetailView", "registro": "[Concluido] = False", "ordem": "Inicio", "aba": "Visitas desta Série" },
+    { "secao": "3.2", "arquivo": "3.2-envios.png", "tela": "EnviosVisita_ListView" },
+    { "secao": "3.3", "arquivo": "3.3-visita-cartoes.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Assistência e Cartões" },
+    { "secao": "3.4", "arquivo": "3.4-visita-atividades.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Atividades" },
+    { "secao": "3.5", "arquivo": "3.5-visita-despesas.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Despesas" },
+    { "secao": "3.6", "arquivo": "3.6-visita-relatorio.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Relatório" },
+    { "secao": "4.1", "arquivo": "4.1-cartas.png", "tela": "Carta_ListView" },
+    { "secao": "4.2", "arquivo": "4.2-modelos-de-email.png", "tela": "ModeloEmail_ListView" },
+    { "secao": "4.3", "arquivo": "4.3-anexos.png", "tela": "Anexo_ListView" },
+    { "secao": "4.4", "arquivo": "4.4-compromissos.png", "tela": "Compromisso_ListView", "espera": 2500 },
+    { "secao": "4.5", "arquivo": "4.5-veiculos.png", "tela": "Veiculo_ListView" },
+    { "secao": "5.1", "arquivo": "5.1-assembleias.png", "tela": "Assembleia_ListView" },
+    { "secao": "5.1", "arquivo": "5.1-assembleia.png", "tela": "Assembleia_DetailView", "ordem": "-AnoInicial" },
+    { "secao": "5.2", "arquivo": "5.2-reuniao-anual.png", "tela": "ReuniaoAnual_ListView" },
+    { "secao": "5.3", "arquivo": "5.3-escola-pioneiros.png", "tela": "EscolaPioneiro_ListView" },
+    { "secao": "6.1", "arquivo": "6.1-relatorios.png", "tela": "ReportDataV2_ListView" },
+    { "secao": "6.2", "arquivo": "6.2-paineis.png", "tela": "DashboardData_ListView" },
+    { "secao": "extra", "arquivo": "extra-congressos.png", "tela": "Congresso_ListView" },
+    { "secao": "extra", "arquivo": "extra-escola-ministerio-reino.png", "tela": "EscolaMinisterioReino_ListView" },
+    { "secao": "extra", "arquivo": "extra-configuracoes.png", "tela": "Configuracao_DetailView" },
+    { "secao": "extra", "arquivo": "extra-tabela-partes.png", "tela": "Parte_ListView" },
+    { "secao": "extra", "arquivo": "extra-tabela-assuntos.png", "tela": "Assunto_ListView" },
+    { "secao": "extra", "arquivo": "extra-tabela-privilegios.png", "tela": "Privilegio_ListView" },
+    { "secao": "extra", "arquivo": "extra-tabela-tipos-de-visita.png", "tela": "TipoVisita_ListView" },
+    { "secao": "extra", "arquivo": "extra-confirmacao-online.png", "tela": "ConfirmacaoOnline_ListView" }
+  ]
+}

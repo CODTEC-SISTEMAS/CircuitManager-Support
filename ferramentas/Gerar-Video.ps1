@@ -265,7 +265,7 @@ function Segmento([string]$imagem, $zoom, [string]$audio, [string]$saidaSegmento
     $filtros = @("scale=${Largura}:${Altura}:force_original_aspect_ratio=decrease", "pad=${Largura}:${Altura}:(ow-iw)/2:(oh-ih)/2:color=black", 'setsar=1')
     if ($zoom) {
         $x = [int]($zoom[0] * $Largura); $y = [int]($zoom[1] * $Altura); $w = [int]($zoom[2] * $Largura); $h = [int]($zoom[3] * $Altura)
-        $filtros += "drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=orange@0.9:t=6"
+        $filtros += "drawbox=x=${x}:y=${y}:w=${w}:h=${h}:color=0xFFA500E6:t=6"
         $alvo = [math]::Min($ZoomMaximo, [math]::Min(0.8 / $zoom[2], 0.8 / $zoom[3])).ToString('0.###', $Inv)
         $cx = ($zoom[0] + $zoom[2] / 2).ToString('0.####', $Inv); $cy = ($zoom[1] + $zoom[3] / 2).ToString('0.####', $Inv)
         $f0 = [int](1.5 * $Fps); $fz = $Fps

@@ -39,6 +39,22 @@ páginas e vídeos precisam ser revisados.
 Cada página do guia segue o mesmo roteiro: **Objetivo** (uma frase), **Passo a passo** (passos numerados, cada um
 com o print), **Dicas**. Prints só do banco de exemplo, nunca de dados reais (`docs/PRIVACIDADE.md`).
 
+### Aviso de telas alteradas
+
+Num pull request do Circuit Manager, o CI (etapa "Telas alteradas e documentação do site", `tools/Telas-Afetadas.ps1`)
+liga cada arquivo alterado às telas (classe em `BusinessObjects`, Views tocadas nos `.xafml`, `TargetViewId` e
+`TargetObjectType` dos controllers, pastas `Reports`, `Cartas` e `Emails`) e lista no resumo do job as páginas e os
+vídeos que mostram essas telas. É só um aviso. O modelo do PR tem a opção "atualizada / não precisa".
+
+No PC (ou no runner, se ele desenhar janelas como serviço), a comparação dos prints mostra o que mudou de fato:
+
+```powershell
+CircuitManager.exe --capturarTelas=C:\prints-novos
+./tools/Comparar-Telas.ps1 -Novos C:\prints-novos -Saida C:\prints-mudaram     # -Atualizar copia os novos para o site
+```
+
+Cada print que mudou aponta as páginas que o usam e o vídeo a refazer.
+
 ## Ver o site na sua máquina
 
 ```powershell
