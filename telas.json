@@ -25,6 +25,7 @@
     { "secao": "3.3", "arquivo": "3.3-visita-cartoes.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Assistência e Cartões" },
     { "secao": "3.4", "arquivo": "3.4-visita-atividades.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Atividades" },
     { "secao": "3.5", "arquivo": "3.5-visita-despesas.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Despesas" },
+    { "secao": "3.5", "arquivo": "3.5-visita-despesas-solicitado.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True And [Despesas] = 'Solicitado'", "ordem": "-Data", "aba": "Dados da Visita" },
     { "secao": "3.6", "arquivo": "3.6-visita-relatorio.png", "tela": "Visita_DetailView", "registro": "[Concluida] = True", "ordem": "-Data", "aba": "Relatório" },
     { "secao": "4.1", "arquivo": "4.1-cartas.png", "tela": "Carta_ListView" },
     { "secao": "4.2", "arquivo": "4.2-modelos-de-email.png", "tela": "ModeloEmail_ListView" },
