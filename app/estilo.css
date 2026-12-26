@@ -178,6 +178,9 @@ body.teatro .assistir .player{max-height:calc(100vh - var(--topo) - 140px)}
 .player video{width:100%;height:100%;display:block;background:#000}
 .player:fullscreen{border-radius:0}
 .player .camada{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;transition:opacity .2s;background:linear-gradient(transparent 62%,rgba(0,0,0,.72))}
+/* A camada cobre o player: só a trilha e os controles recebem o clique; o resto passa para o botão grande e o vídeo. */
+.player .camada{pointer-events:none}
+.player .trilha,.player .controles{pointer-events:auto}
 .player.parado .camada,.player.ativo .camada,.player:focus-within .camada{opacity:1}
 .player.oculto-cursor{cursor:none}
 .player .grande{position:absolute;left:50%;top:50%;width:76px;height:76px;margin:-38px 0 0 -38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(95,54,132,.88);color:#fff;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}

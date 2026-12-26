@@ -125,7 +125,7 @@ function alternarTema() {
 // Rotas
 // ---------------------------------------------------------------------------------------------------------------
 let playerAtual = null;
-function rotear() {
+function rotear(evento) {
   if (playerAtual) { playerAtual.destruir(); playerAtual = null; }
   document.body.classList.remove('menu-aberto', 'teatro');
   const [caminho, consulta = ''] = location.hash.replace(/^#\/?/, '').split('?');
@@ -134,7 +134,7 @@ function rotear() {
   const main = $('#conteudo');
   let rota = partes[0] || '';
   if (rota === 'aula' && porNumero.has(partes[1])) {
-    paginaAula(main, porNumero.get(partes[1]), partes[2] === 'texto' ? 'texto' : 'video');
+    paginaAula(main, porNumero.get(partes[1]), partes[2] === 'texto' ? 'texto' : 'video', evento?.type === 'hashchange');
   } else if (rota === 'busca') {
     $('#busca').value = params.get('q') || '';
     paginaBusca(main, params.get('q') || '');
@@ -290,7 +290,8 @@ function paginaBusca(main, q) {
 // ---------------------------------------------------------------------------------------------------------------
 // Aula: vídeo ou passo a passo
 // ---------------------------------------------------------------------------------------------------------------
-function paginaAula(main, a, modo) {
+// escolhida: a pessoa chegou aqui por um clique no site (não abriu o endereço direto nem só redesenhou a página).
+function paginaAula(main, a, modo, escolhida) {
   if (modo === 'video' && !a.video) modo = 'texto';
   document.title = `${a.numero} ${a.titulo} · Circuit Manager`;
   tocar(a.numero);
@@ -321,6 +322,8 @@ function paginaAula(main, a, modo) {
   const area = $('#area', main);
   if (modo === 'video') {
     playerAtual = new Player(area, a, seguintes.find((s) => s.video));
+    // Se o navegador não deixar tocar com som, o vídeo fica parado com o botão grande.
+    if (escolhida && estado.prefs.autoplay) playerAtual.v.play().catch(() => {});
   } else {
     area.innerHTML = (a.emConstrucao ? `<div class="construcao">${ico('aviso')}<div><b>Texto em construção.</b> ${a.video ? 'O vídeo desta aula já mostra o passo a passo completo.' : 'Volte em breve.'}</div></div>` : '')
       + `<article class="texto">${a.html || ''}</article>`
