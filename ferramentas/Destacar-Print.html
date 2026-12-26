@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!-- Escolhe a área de um print que o vídeo destaca e aproxima, e mostra o código para colar na página do guia.
+     Abra com dois cliques: funciona sem servidor e sem internet. A lista de prints vem de prints.js, que o
+     Capturar-Telas.ps1 -CopiarParaSite refaz. A conta do zoom é a mesma do Gerar-Video.ps1 (função Segmento). -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Destacar área do print</title>
+<style>
+:root{--roxo:#5F3684;--roxo2:#7d4fa8;--fundo:#f4f1f8;--solido:#fff;--texto:#242424;--sec:#5c5c66;--linha:#ddd3e8;--sel:#ece2f7;--laranja:#FFA500}
+*{box-sizing:border-box}
+body{margin:0;height:100vh;display:grid;grid-template:auto 1fr/290px 1fr;background:var(--fundo);color:var(--texto);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit}
+button{border:1px solid var(--linha);background:var(--solido);border-radius:8px;padding:7px 14px;cursor:pointer}
+button:hover:not(:disabled){border-color:var(--roxo2)}
+button:disabled{opacity:.45;cursor:default}
+button.principal{background:var(--roxo);border-color:var(--roxo);color:#fff;font-weight:600}
+input[type=text],input[type=search]{width:100%;padding:7px 10px;border:1px solid var(--linha);border-radius:8px;background:var(--solido)}
+:focus-visible{outline:2.5px solid var(--roxo2);outline-offset:1px}
+header{grid-column:1/-1;background:var(--roxo);color:#fff;padding:10px 18px;display:flex;flex-wrap:wrap;gap:6px 28px;align-items:center}
+h1{font-size:1.1rem;margin:0}
+ol.passos{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0;padding:0;list-style:none}
+ol.passos li{opacity:.7}
+ol.passos li b{display:inline-grid;place-items:center;width:22px;height:22px;margin-right:6px;border-radius:50%;background:rgba(255,255,255,.22);font-size:.82rem}
+ol.passos li.atual{opacity:1;font-weight:600}
+ol.passos li.atual b{background:var(--laranja);color:#241200}
+aside{display:flex;flex-direction:column;min-height:0;border-right:1px solid var(--linha);background:var(--solido)}
+aside .topo{padding:12px;display:grid;gap:8px;border-bottom:1px solid var(--linha)}
+#lista{overflow:auto;padding:8px;flex:1}
+#lista h2{font-size:.78rem;color:var(--sec);margin:10px 6px 4px;font-weight:600}
+#lista button{display:block;width:100%;text-align:left;border:2px solid transparent;padding:5px;margin-bottom:4px;font-size:.83rem;overflow-wrap:anywhere}
+#lista button img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#000;border-radius:5px;margin-bottom:3px}
+#lista button:hover{background:var(--fundo)}
+#lista button[aria-current=true]{border-color:var(--roxo);background:var(--sel)}
+main{min-width:0;min-height:0;overflow:auto;padding:14px 18px;display:flex;flex-direction:column;gap:12px}
+#area{flex:1;min-height:240px;display:grid;place-items:center;container-type:size}
+#palco{position:relative;width:min(100cqw,177.78cqh);aspect-ratio:16/9;background:#000;overflow:hidden;border-radius:6px;box-shadow:0 4px 18px rgba(63,33,96,.22);cursor:crosshair;touch-action:none;user-select:none}
+#cena{position:absolute;inset:0;transform-origin:0 0}
+#cena img{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+#quadro{position:absolute;border:3px solid var(--laranja);cursor:move;box-shadow:0 0 0 9999px rgba(0,0,0,.35)}
+#quadro i{position:absolute;width:14px;height:14px;background:#fff;border:2px solid var(--laranja);border-radius:50%}
+#quadro i[data-c=nw]{left:-9px;top:-9px;cursor:nwse-resize}#quadro i[data-c=se]{right:-9px;bottom:-9px;cursor:nwse-resize}
+#quadro i[data-c=ne]{right:-9px;top:-9px;cursor:nesw-resize}#quadro i[data-c=sw]{left:-9px;bottom:-9px;cursor:nesw-resize}
+.previa #palco{cursor:default}.previa #quadro{box-shadow:none;pointer-events:none}.previa #quadro i{display:none}
+#vazio{position:absolute;inset:0;display:grid;place-items:center;color:#fff;text-align:center;padding:20px}
+#painel{background:var(--solido);border:1px solid var(--linha);border-radius:10px;padding:12px 14px;display:grid;gap:10px}
+.linha{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.linha label{flex:1;min-width:240px;display:flex;gap:8px;align-items:center;white-space:nowrap}
+#dica{margin:0;min-height:1.45em}
+#codigo{margin:0;padding:10px 12px;background:#241a30;color:#f4ecff;border-radius:8px;font:13.5px/1.5 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;min-height:62px;user-select:all}
+#avisoColar{color:#a3261b}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header>
+  <h1>Destacar área do print</h1>
+  <ol class="passos">
+    <li id="p1"><b>1</b>Escolha o print</li>
+    <li id="p2"><b>2</b>Arraste sobre a área a destacar</li>
+    <li id="p3"><b>3</b>Copie o código</li>
+  </ol>
+</header>
+
+<aside>
+  <div class="topo">
+    <input type="search" id="busca" placeholder="Buscar: 3.4, despesas, cartas…" aria-label="Buscar print">
+    <button id="abrirPasta" title="Use se o print é novo e não aparece na lista. Escolha a pasta docs/imagens/telas.">Abrir pasta de prints…</button>
+    <input type="file" id="pasta" webkitdirectory multiple hidden>
+  </div>
+  <div id="lista"></div>
+</aside>
+
+<main>
+  <p id="dica" role="status"></p>
+  <div id="area">
+    <div id="palco">
+      <div id="cena"><img id="print" alt="" hidden draggable="false">
+        <div id="quadro" hidden><i data-c="nw"></i><i data-c="ne"></i><i data-c="sw"></i><i data-c="se"></i></div>
+      </div>
+      <div id="vazio">Escolha um print na lista à esquerda.</div>
+    </div>
+  </div>
+  <div id="painel">
+    <div class="linha">
+      <button id="previa" disabled>▶ Ver como fica no vídeo</button>
+      <button id="limpar" disabled>Tirar o destaque</button>
+    </div>
+    <div class="linha">
+      <label>Descrição da imagem <input type="text" id="descricao" placeholder="Ex.: Botão Salvar e Fechar"></label>
+      <button id="copiar" class="principal" disabled>Copiar código</button>
+    </div>
+    <pre id="codigo" aria-label="Código para colar na página"></pre>
+    <div class="linha">
+      <label>Já tem o código? <input type="text" id="colar" placeholder="Cole aqui a linha da página para ajustar o destaque"></label>
+      <span id="avisoColar" role="alert"></span>
+    </div>
+  </div>
+</main>
+
+<script src="prints.js"></script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const PASTA = '../docs/imagens/telas/';
+const ZOOM_MAXIMO = 2.2, ESPERA = 1500, APROXIMA = 1000, MOSTRA = 2500;   // iguais ao Gerar-Video.ps1
+const MINIMO = 0.01;
+
+let prints = (window.PRINTS || []).map(nome => ({ nome, url: PASTA + nome }));
+let atual = null;          // print escolhido
+let r = null;              // área { x, y, w, h } em frações do quadro 16:9
+let relogio = null;        // prévia em andamento
+
+const limite = (v, a, b) => Math.min(b, Math.max(a, v));
+const numero = v => (Math.round(v * 1000) / 1000).toFixed(3).replace(/0$/, '');   // 0.700 → 0.70
+
+/* ---------- lista ---------- */
+function mostrarLista() {
+  const termos = $('busca').value.toLowerCase().split(/\s+/).filter(Boolean);
+  const achados = prints.filter(p => termos.every(t => p.nome.toLowerCase().includes(t)));
+  $('lista').replaceChildren();
+  let grupo = null;
+  for (const p of achados) {
+    const g = p.nome.startsWith('completo/') ? 'Todas as telas do sistema' : 'Prints das aulas';
+    if (g !== grupo) { const h = document.createElement('h2'); h.textContent = grupo = g; $('lista').append(h); }
+    const b = document.createElement('button'), i = new Image();
+    i.loading = 'lazy'; i.alt = ''; i.src = p.url;
+    b.append(i, p.nome.replace('completo/', '').replace(/\.png$/i, ''));
+    b.setAttribute('aria-current', p === atual);
+    b.onclick = () => escolher(p);
+    p.botao = b;
+    $('lista').append(b);
+  }
+  if (!achados.length) $('lista').textContent = prints.length ? 'Nenhum print com esse nome.' : 'Clique em “Abrir pasta de prints” e escolha docs/imagens/telas.';
+}
+
+function escolher(p, area = null, descricao = '') {
+  pararPrevia();
+  atual?.botao?.setAttribute('aria-current', false);
+  atual = p; r = area;
+  p.botao?.setAttribute('aria-current', true);
+  $('print').src = p.url; $('print').hidden = false; $('vazio').hidden = true;
+  $('descricao').value = descricao;
+  desenhar();
+}
+
+/* ---------- área ---------- */
+function desenhar() {
+  const q = $('quadro');
+  q.hidden = !r;
+  if (r) Object.assign(q.style, { left: r.x * 100 + '%', top: r.y * 100 + '%', width: r.w * 100 + '%', height: r.h * 100 + '%' });
+  const passo = !atual ? 1 : !r ? 2 : 3;
+  for (const n of [1, 2, 3]) $('p' + n).classList.toggle('atual', n === passo);
+  $('previa').disabled = $('limpar').disabled = !r;
+  $('copiar').disabled = !atual;
+  $('codigo').textContent = codigo();
+  const z = r && aproximacao();
+  $('dica').textContent = !atual ? 'Comece escolhendo um print na lista à esquerda.' : !r ? 'Arraste o mouse sobre o print. Sem área marcada, o vídeo mostra a tela inteira.'
+    : (z > 1 ? `O vídeo aproxima ${z.toFixed(1).replace('.', ',')}×.` : 'Área grande: o vídeo mostra a moldura, mas não aproxima.')
+      + ' Arraste o quadro para mover, os cantos para ajustar, ou use as setas (Shift + setas muda o tamanho).';
+}
+
+function codigo() {
+  if (!atual) return '';
+  const zoom = r ? ` "zoom: ${[r.x, r.y, r.w, r.h].map(numero).join(', ')}"` : '';
+  const texto = $('descricao').value.replace(/[\[\]]/g, '').trim() || 'Descreva a imagem';
+  return `    ![${texto}](../../imagens/telas/${atual.nome}${zoom})`;
+}
+
+const posicao = e => {
+  const c = $('palco').getBoundingClientRect();
+  return { x: limite((e.clientX - c.left) / c.width, 0, 1), y: limite((e.clientY - c.top) / c.height, 0, 1) };
+};
+const entre = (a, b) => ({ x: Math.min(a.x, b.x), y: Math.min(a.y, b.y), w: Math.abs(a.x - b.x), h: Math.abs(a.y - b.y) });
+
+let arrasto = null;
+$('palco').onpointerdown = e => {
+  if (!atual || e.button !== 0) return;
+  if (relogio) { pararPrevia(); return; }
+  e.preventDefault();
+  document.activeElement?.blur();
+  const p = posicao(e), canto = e.target.dataset.c;
+  if (canto) arrasto = { tipo: 'nova', fixo: { x: canto.includes('w') ? r.x + r.w : r.x, y: canto.includes('n') ? r.y + r.h : r.y }, antes: r };
+  else if (e.target === $('quadro')) arrasto = { tipo: 'mover', de: p, antes: r };
+  else arrasto = { tipo: 'nova', fixo: p, antes: r };
+  $('palco').style.width = $('palco').getBoundingClientRect().width + 'px';   // o print não muda de tamanho no meio do arraste
+  $('palco').setPointerCapture(e.pointerId);
+};
+$('palco').onpointermove = e => {
+  if (!arrasto) return;
+  const p = posicao(e), a = arrasto.antes;
+  r = arrasto.tipo === 'mover'
+    ? { ...a, x: limite(a.x + p.x - arrasto.de.x, 0, 1 - a.w), y: limite(a.y + p.y - arrasto.de.y, 0, 1 - a.h) }
+    : entre(arrasto.fixo, p);
+  desenhar();
+};
+$('palco').onpointerup = $('palco').onpointercancel = () => {
+  if (!arrasto) return;
+  if (r && (r.w < MINIMO || r.h < MINIMO)) r = arrasto.antes;   // foi só um clique
+  arrasto = null;
+  $('palco').style.width = '';
+  desenhar();
+};
+
+document.addEventListener('keydown', e => {
+  if (e.target.matches('input') || !r || relogio) return;
+  const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (!d) return;
+  e.preventDefault();
+  const px = d[0] * 0.002, py = d[1] * 0.002;
+  r = e.shiftKey ? { ...r, w: limite(r.w + px, MINIMO, 1 - r.x), h: limite(r.h + py, MINIMO, 1 - r.y) }
+    : { ...r, x: limite(r.x + px, 0, 1 - r.w), y: limite(r.y + py, 0, 1 - r.h) };
+  desenhar();
+});
+
+/* ---------- prévia: tela inteira com a moldura, depois aproxima ---------- */
+const aproximacao = () => Math.max(1, Math.min(ZOOM_MAXIMO, 0.8 / r.w, 0.8 / r.h));
+function pararPrevia() {
+  if (!relogio) return;
+  cancelAnimationFrame(relogio); relogio = null;
+  $('cena').style.transform = '';
+  document.body.classList.remove('previa');
+  $('previa').textContent = '▶ Ver como fica no vídeo';
+}
+$('previa').onclick = () => {
+  if (relogio) { pararPrevia(); return; }
+  document.body.classList.add('previa');
+  $('previa').textContent = '■ Parar';
+  const alvo = aproximacao(), cx = r.x + r.w / 2, cy = r.y + r.h / 2, inicio = performance.now();
+  const quadro = agora => {
+    const t = agora - inicio;
+    if (t > ESPERA + APROXIMA + MOSTRA) { pararPrevia(); return; }
+    const z = 1 + (alvo - 1) * limite((t - ESPERA) / APROXIMA, 0, 1);
+    const x = limite(cx - 0.5 / z, 0, 1 - 1 / z), y = limite(cy - 0.5 / z, 0, 1 - 1 / z);
+    $('cena').style.transform = `scale(${z}) translate(${-x * 100}%, ${-y * 100}%)`;
+    relogio = requestAnimationFrame(quadro);
+  };
+  relogio = requestAnimationFrame(quadro);
+};
+
+/* ---------- botões e campos ---------- */
+$('limpar').onclick = () => { pararPrevia(); r = null; desenhar(); };
+$('descricao').oninput = desenhar;
+$('busca').oninput = mostrarLista;
+$('copiar').onclick = async () => {
+  let ok = true;
+  try { await navigator.clipboard.writeText(codigo()); }
+  catch {
+    const s = getSelection(); s.selectAllChildren($('codigo'));
+    ok = document.execCommand('copy'); if (ok) s.removeAllRanges();
+  }
+  $('copiar').textContent = ok ? 'Copiado ✓' : 'Use Ctrl+C';
+  setTimeout(() => { $('copiar').textContent = 'Copiar código'; }, 1800);
+};
+$('colar').oninput = () => {
+  const texto = $('colar').value;
+  $('avisoColar').textContent = '';
+  if (!texto.trim()) return;
+  const m = texto.match(/!\[([^\]]*)\]\(\s*[^)\s]*?imagens\/telas\/([^)\s]+)(?:\s+"\s*zoom\s*:\s*([^"]+)")?/);
+  if (!m) { $('avisoColar').textContent = 'Não reconheci. Cole a linha inteira, de ![ até ).'; return; }
+  const p = prints.find(q => q.nome === m[2]);
+  if (!p) { $('avisoColar').textContent = `O print ${m[2]} não está na lista. Use “Abrir pasta de prints”.`; return; }
+  const v = (m[3] || '').split(/[,; ]+/).filter(Boolean).map(Number);
+  const valido = v.length === 4 && v.every(Number.isFinite) && v[2] > 0 && v[3] > 0;
+  $('busca').value = ''; mostrarLista();
+  escolher(p, valido ? { x: v[0], y: v[1], w: v[2], h: v[3] } : null, m[1]);
+  p.botao.scrollIntoView({ block: 'center' });
+  if (m[3] && !valido) $('avisoColar').textContent = 'O zoom precisa de quatro números. Marque a área de novo.';
+};
+$('abrirPasta').onclick = () => $('pasta').click();
+$('pasta').onchange = () => {
+  const novos = [...$('pasta').files].filter(f => /\.png$/i.test(f.name) && !/(^|\/)miniaturas\//.test(f.webkitRelativePath)).map(f => {
+    // Caminho a partir da pasta "telas"; se escolheram outra, a partir da pasta escolhida.
+    const c = f.webkitRelativePath, t = c.lastIndexOf('telas/');
+    const nome = t >= 0 ? c.slice(t + 6) : c.startsWith('completo/') ? c : c.slice(c.indexOf('/') + 1);
+    return { nome, url: URL.createObjectURL(f) };
+  });
+  if (!novos.length) { $('avisoColar').textContent = 'Essa pasta não tem prints (.png).'; return; }
+  $('avisoColar').textContent = '';
+  prints.forEach(p => p.url.startsWith('blob:') && URL.revokeObjectURL(p.url));
+  const grupo = p => p.nome.startsWith('completo/') ? 1 : 0;
+  prints = novos.sort((a, b) => grupo(a) - grupo(b) || a.nome.localeCompare(b.nome));
+  $('busca').value = '';
+  const mesmo = prints.find(p => p.nome === atual?.nome);
+  mostrarLista();
+  if (mesmo) escolher(mesmo, r, $('descricao').value);
+};
+
+mostrarLista();
+desenhar();
+</script>
+</body>
+</html>

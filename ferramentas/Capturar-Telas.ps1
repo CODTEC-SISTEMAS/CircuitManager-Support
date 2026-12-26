@@ -69,5 +69,11 @@ if ($CopiarParaSite) {
     New-Item -ItemType Directory -Force (Join-Path $telas 'completo') | Out-Null
     Copy-Item (Join-Path $Saida '*.png') $telas -Force
     if (Test-Path (Join-Path $Saida 'completo')) { Copy-Item (Join-Path $Saida 'completo\*.png') (Join-Path $telas 'completo') -Force }
+    # Lista usada pelo Destacar-Print.html (uma página aberta do disco não consegue listar a pasta).
+    $nomes = @(Get-ChildItem $telas -Filter *.png | Sort-Object Name | ForEach-Object Name) +
+        @(Get-ChildItem (Join-Path $telas 'completo') -Filter *.png | Sort-Object Name | ForEach-Object { "completo/$($_.Name)" })
+    $js = "// Gerado por Capturar-Telas.ps1 -CopiarParaSite: prints que o Destacar-Print.html mostra.`nwindow.PRINTS = [`n" +
+        (($nomes | ForEach-Object { "  '$_'" }) -join ",`n") + "`n];`n"
+    [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'prints.js'), $js)
     Write-Host "Prints copiados para $telas. Confira com git status antes do commit."
 }

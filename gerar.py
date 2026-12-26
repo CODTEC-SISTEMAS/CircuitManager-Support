@@ -7,7 +7,8 @@ Conteúdo (o mesmo de antes, lido também pelo aviso de telas do CI e pelo gerad
 - docs/tutoriais.json: módulos e seções, na ordem do curso;
 - docs/guia/<módulo>/<seção>.md: passo a passo, com o cabeçalho "video" e "telas";
 - docs/download.md e docs/privacidade.md: páginas avulsas;
-- docs/imagens/ e docs/videos/ (vídeos só no repositório público do site).
+- docs/imagens/ e docs/videos/ (vídeos só no repositório público do site);
+- ferramentas/miniatura.png: fundo das capas das aulas, geradas aqui com o título de cada uma (miniaturas.py).
 
 Uso: python gerar.py            (gera em site/)
      python gerar.py --servir   (gera e abre um servidor local em http://127.0.0.1:8000)
@@ -23,6 +24,8 @@ import sys
 from pathlib import Path
 
 import markdown
+
+from miniaturas import gerar_capas
 
 RAIZ = Path(__file__).resolve().parent
 DOCS = RAIZ / "docs"
@@ -116,6 +119,7 @@ def gerar() -> None:
             shutil.copytree(DOCS / pasta, SAIDA / pasta, ignore=shutil.ignore_patterns("*.md"))
 
     indice = json.loads((DOCS / "tutoriais.json").read_text(encoding="utf-8-sig"))
+    gerar_capas(indice["modulos"], SAIDA / "imagens" / "miniaturas")
     paginas = {p.stem.split("-", 1)[0]: p for p in (DOCS / "guia").rglob("*.md") if p.name != "index.md"}
     modulos = []
     for modulo in indice["modulos"]:
@@ -131,13 +135,13 @@ def gerar() -> None:
                 capitulos_video = ler_capitulos(meta.get("capitulos", ""))
             video = SAIDA / "videos" / f"{numero}.mp4"
             legenda = SAIDA / "videos" / f"{numero}.vtt"
-            miniatura = SAIDA / "imagens" / "miniaturas" / f"{numero}.png"
             secoes.append({
                 "numero": numero,
                 "titulo": titulo,
                 "video": f"videos/{numero}.mp4" if video.exists() else None,
                 "legenda": f"videos/{numero}.vtt" if legenda.exists() else None,
-                "miniatura": f"imagens/miniaturas/{numero}.png" if miniatura.exists() else None,
+                "miniatura": f"imagens/miniaturas/{numero}.webp",
+                "capa": f"imagens/miniaturas/{numero}-grande.webp",
                 "emConstrucao": construcao,
                 "capitulos": capitulos,
                 "capitulosVideo": capitulos_video,

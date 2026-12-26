@@ -1,3 +1,4 @@
 # Versões fixas: o site sai igual na máquina de quem escreve e no GitHub Actions.
 markdown==3.11.4
 pymdown-extensions==14.0.1
+pillow==12.3.0

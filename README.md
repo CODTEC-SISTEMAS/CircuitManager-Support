@@ -16,7 +16,7 @@ e anotações ficam **só no navegador** (localStorage): sem login, sem servidor
 | `docs/tutoriais.json` | Módulos e aulas, na ordem do curso |
 | `docs/download.md`, `docs/privacidade.md` | Páginas avulsas (download com o passo a passo do aviso do Windows) |
 | `docs/guia/<módulo>/<seção>.md` | Passo a passo de cada aula (o texto que aparece em "Passo a passo") |
-| `docs/imagens/miniaturas/<seção>.png` | Miniaturas dos vídeos (também usadas como capa do player) |
+| `ferramentas/miniatura.png` | Fundo das capas das aulas. O `miniaturas.py` escreve nele o título, o módulo e a seção |
 | `docs/imagens/telas/*.png` | Prints das telas, gerados por `CircuitManager.exe --capturarTelas` (ver `telas.json`) |
 | `docs/videos/<seção>.mp4` | Vídeos: **só no repositório público do site**, não neste |
 | `.github/workflows/pages.yml` | Workflow que gera e publica o site, usado no repositório público |
@@ -105,8 +105,16 @@ entrar, mantendo 1080p (telas paradas comprimem bem):
 ffmpeg -i 3.3.mp4 -c:v libx264 -preset slow -crf 30 -tune stillimage -c:a aac -b:a 96k -movflags +faststart 3.3-novo.mp4
 ```
 
-O player do site conta a duração e o progresso pelo próprio vídeo; a miniatura `docs/imagens/miniaturas/<seção>.png`
-é a capa.
+O player do site conta a duração e o progresso pelo próprio vídeo.
+
+### Capas das aulas
+
+O `gerar.py` cria as capas junto com o site: para cada aula, uma imagem pequena para as listas (480×270) e uma grande
+para o player (1280×720), em WebP. O título, o módulo e a seção vêm de `docs/tutoriais.json`; mudou lá, a capa muda na
+próxima publicação. O título usa a maior letra que cabe no espaço em branco de `ferramentas/miniatura.png`.
+
+Para trocar a arte, substitua esse arquivo (16:9). Mantenha o centro e o canto de baixo à esquerda claros e livres. A
+fonte é a Carlito, livre, com as medidas da Calibri (`ferramentas/fontes`).
 
 ### Gerar os vídeos a partir do guia
 
@@ -139,6 +147,10 @@ incluído; dá para acrescentar como outra opção de `-Voz` se for a escolhida.
 Para destacar e aproximar uma área do print, informe-a no título da imagem, em frações da imagem (x, y, largura,
 altura): `![Botão Salvar](../../imagens/telas/3.4-visita.png "zoom: 0.70, 0.05, 0.25, 0.10")`. A tela aparece
 inteira, a área ganha uma moldura e a imagem se aproxima dela.
+
+Não precisa calcular os números: abra `ferramentas/Destacar-Print.html` com dois cliques, escolha o print, arraste o
+mouse sobre a área e copie o código pronto. A página também mostra uma prévia do zoom e ajusta um código que já existe
+(cole a linha em "Já tem o código?"). Se um print novo não aparecer na lista, use "Abrir pasta de prints".
 
 Nomes e siglas que a voz lê mal vão em `ferramentas/pronuncia.txt` (`termo=como falar`); a legenda continua com o
 termo escrito.

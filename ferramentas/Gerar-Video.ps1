@@ -258,7 +258,6 @@ function Narrar([string]$texto, [string]$arquivoBase) {
 
 # ------------------------------------------------------------------ vídeo
 
-$miniatura = Join-Path $docs "imagens/miniaturas/$numero.png"
 function Segmento([string]$imagem, $zoom, [string]$audio, [string]$saidaSegmento) {
     $duracao = (Duracao $audio) + $PausaEntrePassos
     $quadros = [int][math]::Ceiling($duracao * $Fps)
@@ -379,7 +378,12 @@ try {
     $abertura = (Texto-Limpo ($titulo + '. ' + ($objetivo -join ' '))) -replace '\.\.', '.'
     if (-not $abertura) { $abertura = Texto-Limpo $titulo }
     $primeira = if ($imagemAvulsa) { $imagemAvulsa } elseif ($passos[0].Imagem) { $passos[0].Imagem } else { $null }
-    $falas += [pscustomobject]@{ Texto = $abertura; Imagem = if ($primeira) { $primeira.Arquivo } else { $miniatura }; Zoom = $null }
+    if ($primeira) { $imagemAbertura = $primeira.Arquivo } else {
+        # Sem print no primeiro passo: a capa da aula, a mesma do site.
+        $imagemAbertura = Join-Path $trabalho 'capa.png'
+        Executar 'python' @((Join-Path (Split-Path $PSScriptRoot -Parent) 'miniaturas.py'), $numero, $imagemAbertura)
+    }
+    $falas += [pscustomobject]@{ Texto = $abertura; Imagem = $imagemAbertura; Zoom = $null }
     $ultimaImagem = $falas[0].Imagem
     $n = 0
     foreach ($passo in $passos) {

@@ -179,10 +179,10 @@ function montarLateral(atual) {
 // ---------------------------------------------------------------------------------------------------------------
 // Cartões
 // ---------------------------------------------------------------------------------------------------------------
-function miniatura(a) {
+function miniatura(a, imagem = a.miniatura) {
   const info = estado.aulas[a.numero] || {};
   const f = fracao(a.numero);
-  return `<span class="thumb">${a.miniatura ? `<img src="${esc(a.miniatura)}" alt="" loading="lazy">` : `<span class="sem-video">${esc(a.numero)}</span>`}`
+  return `<span class="thumb">${imagem ? `<img src="${esc(imagem)}" alt="" loading="lazy">` : `<span class="sem-video">${esc(a.numero)}</span>`}`
     + (concluida(a.numero) ? `<span class="selo">${ico('ok')}Concluída</span>` : '')
     + (info.dur ? `<span class="dur">${tempo(info.dur)}</span>` : (a.video ? '' : '<span class="dur">Texto</span>'))
     + (f > 0 && f < 1 ? `<span class="visto"><i style="width:${(f * 100).toFixed(1)}%"></i></span>` : '')
@@ -216,7 +216,7 @@ function paginaInicio(main) {
     + '<p class="sub-pag">Cada aula tem o vídeo e o passo a passo escrito. Escolha o que preferir: o seu progresso fica guardado neste navegador.</p>';
   if (proxima) {
     const comecou = !!estado.aulas[proxima.numero]?.quando;
-    h += `<section class="destaque"><a href="#/aula/${esc(proxima.numero)}${proxima.video ? '' : '/texto'}" aria-label="${esc(proxima.titulo)}">${miniatura(proxima)}</a><div>`
+    h += `<section class="destaque"><a href="#/aula/${esc(proxima.numero)}${proxima.video ? '' : '/texto'}" aria-label="${esc(proxima.titulo)}">${miniatura(proxima, proxima.capa)}</a><div>`
       + `<p class="sobre">${comecou ? 'Continue de onde parou' : feitos ? 'Próxima aula' : 'Comece por aqui'}</p>`
       + `<h2>${esc(proxima.numero)} · ${esc(proxima.titulo)}</h2><p>${esc(proxima.modulo.titulo)}</p>`
       + `<div class="barra-geral" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Progresso no curso"><i style="width:${pct}%"></i></div>`
@@ -490,7 +490,7 @@ class Player {
     this.proxima = proxima;
     this.info = aula(a.numero);
     area.innerHTML = `<div class="player parado" tabindex="0" aria-label="Vídeo: ${esc(a.titulo)}">`
-      + `<video preload="metadata" playsinline ${a.miniatura ? `poster="${esc(a.miniatura)}"` : ''}><source src="${esc(a.video)}" type="video/mp4">`
+      + `<video preload="metadata" playsinline ${a.capa ? `poster="${esc(a.capa)}"` : ''}><source src="${esc(a.video)}" type="video/mp4">`
       + (a.legenda ? `<track kind="subtitles" srclang="pt-BR" label="Português" src="${esc(a.legenda)}">` : '') + '</video>'
       + `<button class="grande" type="button" aria-label="Reproduzir">${SVG_PLAY}</button><div class="anuncio" aria-hidden="true"></div>`
       + `<div class="camada"><div class="trilha" role="slider" tabindex="0" aria-label="Posição do vídeo" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">`
