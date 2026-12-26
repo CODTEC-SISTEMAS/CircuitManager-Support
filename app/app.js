@@ -381,15 +381,55 @@ function paginaAula(main, a, modo, escolhida) {
 }
 
 function ligarImagens(raiz) {
-  raiz.querySelectorAll('.texto img').forEach((img) => img.addEventListener('click', () => {
-    const d = document.createElement('dialog');
-    d.className = 'dialogo zoom';
-    d.innerHTML = `<img src="${esc(img.getAttribute('src'))}" alt="${esc(img.alt)}">`;
-    d.addEventListener('click', () => d.close());
-    d.addEventListener('close', () => d.remove());
-    document.body.append(d);
-    d.showModal();
-  }));
+  raiz.querySelectorAll('.texto img').forEach((img) => {
+    const area = areaDestacada(img);
+    if (!area) { img.addEventListener('click', () => ampliar(img)); return; }
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'print';
+    b.setAttribute('aria-label', `${img.alt}. Ver a tela inteira`);
+    img.replaceWith(b);
+    b.append(cenaDestacada(img, area, true));
+    b.insertAdjacentHTML('beforeend', '<span class="ver-inteira" aria-hidden="true">Ver a tela inteira</span>');
+    b.addEventListener('click', () => ampliar(img, area));
+  });
+}
+function ampliar(img, area) {
+  const d = document.createElement('dialog');
+  d.className = 'dialogo zoom';
+  const copia = document.createElement('img');
+  copia.src = img.getAttribute('src');
+  copia.alt = img.alt;
+  if (area) {
+    const p = document.createElement('div');
+    p.className = 'print';
+    p.append(cenaDestacada(copia, area, false));
+    d.append(p);
+  } else d.append(copia);
+  d.addEventListener('click', () => d.close());
+  d.addEventListener('close', () => d.remove());
+  document.body.append(d);
+  d.showModal();
+}
+// Área a destacar, do título da imagem ("zoom: x, y, largura, altura", em frações da tela). O título sai: não é uma dica.
+function areaDestacada(img) {
+  const m = /^\s*zoom\s*:\s*(.+)$/.exec(img.title);
+  if (!m) return null;
+  img.removeAttribute('title');
+  const [x, y, w, h] = m[1].split(/[,; ]+/).filter(Boolean).map(Number);
+  return [x, y, w, h].every(Number.isFinite) && w > 0 && h > 0 ? { x, y, w, h } : null;
+}
+// O print com a moldura na área e, se pedido, aproximado como no fim do passo no vídeo (mesma conta de Gerar-Video.ps1).
+function cenaDestacada(img, { x, y, w, h }, aproximar) {
+  const cena = document.createElement('span'), moldura = document.createElement('span');
+  cena.className = 'cena';
+  moldura.className = 'moldura';
+  Object.assign(moldura.style, { left: `${x * 100}%`, top: `${y * 100}%`, width: `${w * 100}%`, height: `${h * 100}%` });
+  cena.append(img, moldura);
+  const z = aproximar ? Math.max(1, Math.min(2.2, 0.8 / w, 0.8 / h)) : 1;
+  const inicio = (centro) => Math.min(1 - 1 / z, Math.max(0, centro - 0.5 / z));
+  cena.style.transform = `scale(${z}) translate(${-inicio(x + w / 2) * 100}%, ${-inicio(y + h / 2) * 100}%)`;
+  return cena;
 }
 
 // ---------------------------------------------------------------------------------------------------------------
