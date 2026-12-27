@@ -113,7 +113,8 @@ const Guia = (() => {
       const corpo = s.tipo === 'texto' ? quebrar(s.texto.trim())
         : (s.antes.trim() ? s.antes.trim() + '\n\n' : '') + s.passos.map((p, i) => escreverPasso(p, i + 1)).map(x => /\n$/.test(x) ? x : x + '\n').join('').trimEnd()
           + (s.depois.trim() ? '\n\n' + s.depois.trim() : '');
-      return `## ${s.titulo}\n\n${corpo}\n\n`;
+      // O espaço no fim da seção fica como estava: não aparece como mudança na revisão.
+      return `## ${s.titulo}\n\n${corpo}${s.bruto.match(/\s*$/)[0] || '\n\n'}`;
     });
     const texto = pagina.topo + partes.join('');
     return texto === pagina.original ? texto : texto.trimEnd() + '\n';
