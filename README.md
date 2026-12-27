@@ -86,7 +86,10 @@ editor). O caminho da sugestão:
 1. **Revisar e enviar** abre no GitHub uma issue já preenchida (`[Guia] ...`); a pessoa só clica em **Create**.
 2. O workflow `sugestao-guia.yml` (`tools/aplicar_sugestao.py`) cria a branch `sugestao/<issue>` e o PR, e responde na
    issue. Se a aula mudou nesse meio tempo, as duas versões são juntadas; em conflito, a pessoa é avisada.
-3. O mantenedor revisa e mescla. O merge é a aprovação: a partir dele, tudo é automático.
+3. Se o login estiver na variável `GUIA_PUBLICA_DIRETO` do repositório (**Settings › Secrets and variables › Actions ›
+   Variables**, separados por vírgula), o próprio workflow mescla e inicia a publicação. As dos outros esperam o merge do
+   mantenedor, e também as que trazem um e-mail novo. Com recado, a issue continua aberta para ser respondida. Para
+   desfazer uma mudança, use **Revert** no PR; para voltar a revisar tudo, apague a variável.
 4. O workflow `site.yml` publica o texto e refaz o vídeo da aula (abaixo).
 
 O editor parte do que está publicado e oferece só os prints que já estão no site. Se faltar um, a pessoa cola a imagem na
