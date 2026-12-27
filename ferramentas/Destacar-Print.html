@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <!-- Escolhe a área de um print que o vídeo destaca e aproxima, e mostra o código para colar na página do guia.
      Abra com dois cliques: funciona sem servidor e sem internet. A lista de prints vem de prints.js, que o
-     Capturar-Telas.ps1 -CopiarParaSite refaz. A conta do zoom é a mesma do Gerar-Video.ps1 (função Segmento). -->
+     Capturar-Telas.ps1 -CopiarParaSite refaz. Também abre dentro do editor de sugestões do site (app/editor), que
+     recebe o print escolhido no lugar do código. A conta do zoom é a mesma do Gerar-Video.ps1 (função Segmento). -->
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
@@ -92,7 +93,7 @@ main{min-width:0;min-height:0;overflow:auto;padding:14px 18px;display:flex;flex-
       <button id="copiar" class="principal" disabled>Copiar código</button>
     </div>
     <pre id="codigo" aria-label="Código para colar na página"></pre>
-    <div class="linha">
+    <div class="linha" id="linhaColar">
       <label>Já tem o código? <input type="text" id="colar" placeholder="Cole aqui a linha da página para ajustar o destaque"></label>
       <span id="avisoColar" role="alert"></span>
     </div>
@@ -103,7 +104,8 @@ main{min-width:0;min-height:0;overflow:auto;padding:14px 18px;display:flex;flex-
 <script>
 'use strict';
 const $ = id => document.getElementById(id);
-const PASTA = '../docs/imagens/telas/';
+const PASTA = window.PASTA_PRINTS || '../docs/imagens/telas/';   // o site define a dele no prints.js
+const NO_EDITOR = window.parent !== window;                      // aberto pelo editor de sugestões
 const ZOOM_MAXIMO = 2.2, ESPERA = 1500, APROXIMA = 1000, MOSTRA = 2500;   // iguais ao Gerar-Video.ps1
 const MINIMO = 0.01;
 
@@ -244,6 +246,7 @@ $('limpar').onclick = () => { pararPrevia(); r = null; desenhar(); };
 $('descricao').oninput = desenhar;
 $('busca').oninput = mostrarLista;
 $('copiar').onclick = async () => {
+  if (NO_EDITOR) { parent.postMessage({ tipo: 'print', codigo: codigo().trim() }, location.origin); return; }
   let ok = true;
   try { await navigator.clipboard.writeText(codigo()); }
   catch {
@@ -289,6 +292,14 @@ $('pasta').onchange = () => {
 
 mostrarLista();
 desenhar();
+if (NO_EDITOR) {
+  const q = new URLSearchParams(location.search);
+  document.querySelector('h1').textContent = `Print do passo ${q.get('passo')}`;
+  $('p3').lastChild.textContent = 'Use este print';
+  $('copiar').textContent = 'Usar este print';
+  $('linhaColar').hidden = $('codigo').hidden = $('abrirPasta').hidden = true;
+  if (q.get('linha')) { $('colar').value = q.get('linha'); $('colar').oninput(); }
+}
 </script>
 </body>
 </html>

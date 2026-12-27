@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<!-- Editor de sugestões do guia. A pessoa muda textos e prints e envia pelo GitHub (uma issue), sem branch nem PR:
+     o workflow sugestao-guia.yml do repositório do código transforma a issue em pull request. -->
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<title>Sugerir mudanças nas aulas · Circuit Manager</title>
+<link rel="icon" href="../imagens/favicon.ico">
+<link rel="stylesheet" href="editor.css">
+<script src="guia.js" defer></script>
+<script src="editor.js" defer></script>
+</head>
+<body>
+<header>
+  <h1>Sugerir mudanças nas aulas</h1>
+  <span id="salvo" role="status"></span>
+  <button id="ajudaBtn" type="button">Como funciona?</button>
+</header>
+<nav id="aulas" aria-label="Aulas"></nav>
+<main id="pagina" tabindex="-1"><p class="vazio">Escolha uma aula na lista.</p></main>
+<footer id="rodape" hidden>
+  <span id="contagem"></span>
+  <button id="desfazer" type="button">Descartar mudanças</button>
+  <button id="revisar" type="button" class="principal">Revisar e enviar</button>
+</footer>
+
+<dialog id="ajuda" aria-labelledby="ajudaT">
+  <h2 id="ajudaT">Como funciona</h2>
+  <ol>
+    <li>Escolha a aula na lista à esquerda.</li>
+    <li>Mude os textos. Em cada passo, clique em <b>Trocar print ou área</b> para escolher a tela e marcar o que o vídeo deve destacar.</li>
+    <li>Clique em <b>Revisar e enviar</b>. O GitHub abre com tudo preenchido: é só clicar no botão verde <b>Create</b>.</li>
+  </ol>
+  <p>Depois que o Sandro aprovar, o site e o vídeo são atualizados sozinhos. Você recebe os avisos por e-mail, pelo GitHub.</p>
+  <p>O que você escreve fica guardado neste navegador até enviar. Para deixar uma palavra em <b>negrito</b>, selecione-a e aperte Ctrl+B.</p>
+  <form method="dialog"><button class="principal">Entendi</button></form>
+</dialog>
+
+<dialog id="envio" aria-labelledby="envioT">
+  <h2 id="envioT">Revisar e enviar</h2>
+  <ul id="lista"></ul>
+  <label for="motivo">Quer explicar algo ao Sandro? (opcional)</label>
+  <textarea id="motivo" rows="3" placeholder="Ex.: falta um print da tela de envio por WhatsApp"></textarea>
+  <p>Precisa de um print que não existe na lista? Explique aqui e, na página do GitHub, cole a imagem nesse mesmo campo. Use só o banco de exemplo, nunca dados reais.</p>
+  <p id="colarAviso" class="alerta" hidden>A mudança é grande. O código dela foi copiado: na página do GitHub, cole com Ctrl+V no campo <b>Dados da sugestão</b>.</p>
+  <div class="botoes">
+    <button id="fechar" type="button">Voltar</button>
+    <button id="enviar" type="button" class="principal">Enviar pelo GitHub</button>
+  </div>
+  <div id="depois" hidden>
+    <p>O GitHub abriu em outra aba. Lá, clique no botão verde <b>Create</b>. Já fez isso?</p>
+    <button id="enviado" type="button">Sim, já enviei</button>
+  </div>
+</dialog>
+
+<dialog id="prints" aria-label="Escolher print e área"><button id="fecharPrints" type="button" aria-label="Fechar">✕</button><iframe id="quadroPrints" title="Escolher print e área"></iframe></dialog>
+</body>
+</html>

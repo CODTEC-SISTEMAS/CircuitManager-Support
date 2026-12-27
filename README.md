@@ -13,6 +13,7 @@ e anotações ficam **só no navegador** (localStorage): sem login, sem servidor
 |---|---|
 | `gerar.py` | Gera o site em `site/`: copia `app/`, imagens e vídeos e monta `dados/curso.json` a partir do conteúdo |
 | `app/index.html`, `app/estilo.css`, `app/app.js` | A plataforma (uma página só, que lê `dados/curso.json`) |
+| `app/editor/` | Editor de sugestões, publicado em `/editor/` (ver "Sugestões de quem não usa git") |
 | `docs/tutoriais.json` | Módulos e aulas, na ordem do curso |
 | `docs/download.md`, `docs/privacidade.md` | Páginas avulsas (download com o passo a passo do aviso do Windows) |
 | `docs/guia/<módulo>/<seção>.md` | Passo a passo de cada aula (o texto que aparece em "Passo a passo") |
@@ -76,6 +77,36 @@ O repositório do código é privado, e no plano Free o GitHub Pages só publica
 3. No repositório público, o workflow `pages.yml` gera o site e publica no Pages (Actions de repositório público não
    gastam minutos do plano).
 
+### Sugestões de quem não usa git
+
+Em <https://codtec-sistemas.github.io/CircuitManager-Support/editor/> qualquer colaborador com acesso de **leitura** ao
+repositório muda os textos das aulas, troca prints e marca a área destacada (o `Destacar-Print.html` abre dentro do
+editor). O caminho da sugestão:
+
+1. **Revisar e enviar** abre no GitHub uma issue já preenchida (`[Guia] ...`); a pessoa só clica em **Create**.
+2. O workflow `sugestao-guia.yml` (`tools/aplicar_sugestao.py`) cria a branch `sugestao/<issue>` e o PR, e responde na
+   issue. Se a aula mudou nesse meio tempo, as duas versões são juntadas; em conflito, a pessoa é avisada.
+3. O mantenedor revisa e mescla. O merge é a aprovação: a partir dele, tudo é automático.
+4. O workflow `site.yml` publica o texto e refaz o vídeo da aula (abaixo).
+
+O editor parte do que está publicado e oferece só os prints que já estão no site. Se faltar um, a pessoa cola a imagem na
+issue e o mantenedor a acrescenta. Nada de senha ou token: a sugestão usa o login do GitHub no navegador.
+
+Configuração: **Settings › Actions › General › Allow GitHub Actions to create and approve pull requests**. Sem ela, a
+branch é criada e a resposta na issue traz o link para abrir o PR com um clique.
+
+### Fila dos vídeos
+
+Depois de publicar o texto, o `site.yml` roda `tools/Atualizar-Videos.ps1` no runner próprio (o PC do mantenedor). Ele
+compara cada aula com `docs/videos/versoes.json`, no repositório do site, e refaz só os vídeos cujo título, Objetivo,
+Passo a passo, Conclusão ou prints mudaram, com a voz `EdgeTts` / `pt-BR-AntonioNeural` e as vinhetas de `C:\prints`.
+
+Com o PC desligado, o trabalho espera. O GitHub descarta um job parado há 24 horas; por isso o workflow também é agendado
+a cada 6 horas, e uma execução nova compara tudo de novo. Se um vídeo falhar, é tentado outra vez na execução seguinte.
+
+Para refazer um vídeo sem mudar a página (pronúncia ou vinheta nova): **Actions › Site de suporte › Run workflow** e
+informe as aulas, ex.: `3.3, 3.5`.
+
 ### Configuração (uma vez, feita pelo mantenedor)
 
 1. Criar o repositório **público** do site na organização, ex.: `codtec-sistemas/CircuitManager-Support`, vazio, com a
@@ -94,7 +125,7 @@ O repositório do código é privado, e no plano Free o GitHub Pages só publica
 
 ### Vídeos
 
-Os vídeos entram direto no repositório público, em `docs/videos/<seção>.mp4` (e a legenda `<seção>.vtt`), sem Git LFS
+Os vídeos são refeitos sozinhos (ver "Fila dos vídeos"). Um vídeo feito à mão entra direto no repositório público, em `docs/videos/<seção>.mp4` (e a legenda `<seção>.vtt`), sem Git LFS
 (o Pages não entrega arquivos do LFS). Limites do Pages: 100 MB por arquivo e 1 GB no site inteiro; o workflow recusa
 a publicação se passar.
 

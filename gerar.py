@@ -8,6 +8,7 @@ Conteúdo (o mesmo de antes, lido também pelo aviso de telas do CI e pelo gerad
 - docs/guia/<módulo>/<seção>.md: passo a passo, com o cabeçalho "video" e "telas";
 - docs/download.md e docs/privacidade.md: páginas avulsas;
 - docs/imagens/ e docs/videos/ (vídeos só no repositório público do site);
+- app/editor/ e ferramentas/Destacar-Print.html: editor de sugestões, em /editor/ (aulas.json e prints.js saem daqui);
 - ferramentas/miniatura.png: fundo das capas das aulas, geradas aqui com o título de cada uma (miniaturas.py).
 
 Uso: python gerar.py            (gera em site/)
@@ -15,6 +16,7 @@ Uso: python gerar.py            (gera em site/)
 """
 from __future__ import annotations
 
+import hashlib
 import html
 import json
 import re
@@ -31,6 +33,7 @@ RAIZ = Path(__file__).resolve().parent
 DOCS = RAIZ / "docs"
 APP = RAIZ / "app"
 SAIDA = RAIZ / "site"
+REPOSITORIO = "CODTEC-SISTEMAS/CircuitManager"   # recebe as sugestões do editor, como issues
 
 EXTENSOES = [
     "admonition", "attr_list", "tables", "toc", "md_in_html",
@@ -110,6 +113,28 @@ def texto_simples(corpo: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", corpo))).strip()
 
 
+def gerar_editor(modulos: list[dict], paginas: dict[str, Path]) -> None:
+    """Dados do editor de sugestões: o Markdown de cada aula e a lista de prints que existem no site."""
+    aulas = []
+    for modulo in modulos:
+        for secao in modulo["secoes"]:
+            pagina = paginas.get(secao["numero"])
+            if not pagina:
+                continue
+            # O hash é o do arquivo no git (com LF): o workflow acha por ele a versão de onde a sugestão partiu.
+            texto = pagina.read_bytes().replace(b"\r\n", b"\n")
+            blob = hashlib.sha1(b"blob %d\0" % len(texto) + texto).hexdigest()
+            aulas.append({"numero": secao["numero"], "titulo": secao["titulo"], "modulo": f"{modulo['numero']}. {modulo['titulo']}",
+                          "blob": blob, "texto": texto.decode("utf-8")})
+    editor = SAIDA / "editor"
+    (editor / "aulas.json").write_text(json.dumps({"repositorio": REPOSITORIO, "aulas": aulas}, ensure_ascii=False), encoding="utf-8")
+    shutil.copy(RAIZ / "ferramentas" / "Destacar-Print.html", editor)
+    telas = DOCS / "imagens" / "telas"
+    prints = sorted((p.relative_to(telas).as_posix() for p in telas.rglob("*.png")), key=lambda n: ("/" in n, n))
+    (editor / "prints.js").write_text(
+        f"window.PASTA_PRINTS = '../imagens/telas/';\nwindow.PRINTS = {json.dumps(prints, ensure_ascii=False)};\n", encoding="utf-8")
+
+
 def gerar() -> None:
     if SAIDA.exists():
         shutil.rmtree(SAIDA)
@@ -121,6 +146,7 @@ def gerar() -> None:
     indice = json.loads((DOCS / "tutoriais.json").read_text(encoding="utf-8-sig"))
     gerar_capas(indice["modulos"], SAIDA / "imagens" / "miniaturas")
     paginas = {p.stem.split("-", 1)[0]: p for p in (DOCS / "guia").rglob("*.md") if p.name != "index.md"}
+    gerar_editor(indice["modulos"], paginas)
     modulos = []
     for modulo in indice["modulos"]:
         secoes = []
